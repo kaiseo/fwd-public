@@ -4,9 +4,12 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { AiAdoptionTape } from "./ai-adoption-tape"
 
-const symbols = ["NVDA", "AVGO", "MSFT", "AMZN", "GOOGL", "PLTR"]
+import { adoptionDate, adoptionDateLabel } from "@/lib/editorial/ai-adoption"
+import { companies } from "@/lib/editorial/companies"
 
-export function MarketsTape({ watchlist = false }: { watchlist?: boolean }) {
+const allSymbols = companies.map(([symbol]) => symbol)
+
+export function MarketsTape({ watchlist = false, charts = false, vertical = false, symbols = allSymbols }: { vertical?: boolean; symbols?:readonly string[]; charts?: boolean; watchlist?: boolean }) {
   const widget = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<"loading" | "ready" | "unavailable" | "reduced">("loading")
 
@@ -20,8 +23,8 @@ export function MarketsTape({ watchlist = false }: { watchlist?: boolean }) {
     let timeout: number | undefined
 
     function fitWatchlist(ticker: HTMLElement) {
-      ticker.setAttribute("direction", narrowScreen.matches ? "vertical" : "horizontal")
-      ticker.setAttribute("item-size", narrowScreen.matches ? "compact" : "normal")
+      ticker.setAttribute("direction", vertical || narrowScreen.matches ? "vertical" : "horizontal")
+      ticker.setAttribute("item-size", vertical || narrowScreen.matches ? "compact" : "normal")
     }
 
     function resizeWatchlist() {
@@ -44,7 +47,7 @@ export function MarketsTape({ watchlist = false }: { watchlist?: boolean }) {
       ticker.setAttribute("transparent", "")
       ticker.setAttribute("item-size", "compact")
       if (watchlist) fitWatchlist(ticker)
-      ticker.setAttribute("hide-chart", "")
+      if (!charts) ticker.setAttribute("hide-chart", "")
       ticker.setAttribute("hide-logo", "")
       ticker.setAttribute("show-hover", "")
       ticker.setAttribute("hover-type", "chart")
@@ -86,7 +89,7 @@ export function MarketsTape({ watchlist = false }: { watchlist?: boolean }) {
       window.clearTimeout(timeout)
       host.replaceChildren()
     }
-  }, [watchlist])
+  }, [watchlist, charts, symbols, vertical])
 
   return <section className="markets-tape" aria-label="AI stock prices">
     <div ref={widget} className="markets-widget" />
@@ -95,17 +98,20 @@ export function MarketsTape({ watchlist = false }: { watchlist?: boolean }) {
       {state === "unavailable" && <span>Quotes unavailable.</span>}
       {symbols.map(symbol => <a key={symbol} href={"https://www.tradingview.com/symbols/NASDAQ-" + symbol + "/"}>{symbol}</a>)}
     </div>}
-    {(!watchlist || state === "unavailable") && <a className="markets-source" href="https://www.tradingview.com/">Market data by TradingView · Quotes may be delayed</a>}
+    {(state === "reduced" || state === "unavailable") && <a className="markets-source" href="https://www.tradingview.com/">Market data by TradingView · Quotes may be delayed</a>}
   </section>
 }
 
 export function AiDataTape() {
   const [view, setView] = useState<"adoption" | "markets">("adoption")
-  return <div className="ai-data-tape">
+  return <div className="ai-data-tape" data-view={view}>
     <div className="data-tape-header"><div className="data-tape-switch" role="group" aria-label="Select data tape">
       <button type="button" aria-pressed={view === "adoption"} onClick={() => setView("adoption")}>AI Adoption</button>
-      <button type="button" aria-pressed={view === "markets"} onClick={() => setView("markets")}>AI Markets</button>
-    </div><Link href="/data" className="data-tape-tracker-link">AI Tracker ↗</Link></div>
+      <button type="button" aria-pressed={view === "markets"} onClick={() => setView("markets")}>Markets</button>
+    </div>
+    {view==="adoption" ? <Link href="/data/ai-adoption" className="data-tape-tracker-link">
+      <span>Census BTOS ↗</span><time dateTime={adoptionDate}>{adoptionDateLabel}</time>
+    </Link> : <Link href="/markets" className="data-tape-tracker-link"><span>All markets ↗</span><span>Quotes may be delayed</span></Link>}</div>
     {view === "adoption" ? <AiAdoptionTape /> : <MarketsTape />}
   </div>
 }

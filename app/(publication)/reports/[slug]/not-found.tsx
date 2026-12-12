@@ -8,8 +8,8 @@ export default function ReportNotFound() {
       <p className="category">404</p>
       <h1>Report not found</h1>
       <p className="subtitle">We couldn’t find a report at this address.</p>
-      <a className="return-link" href="/fwd-public/reports">
-        <span aria-hidden="true">←</span> Browse FWD reports
+      <a className="return-link" href="/reports">
+        <span className="back-arrow" aria-hidden="true">←</span> Browse FWD reports
       </a>
     </main>
   )

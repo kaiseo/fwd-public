@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "../../../breadcrumbs"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { topics } from "@/lib/editorial/field-guide"
@@ -13,17 +14,17 @@ async function getGuide({ params }: Props) {
 }
 export async function generateMetadata(props: Props) {
   const { topic, guide } = await getGuide(props)
-  return { metadataBase: siteOrigin, title: guide.title + " | FWD", description: guide.summary, alternates: { canonical: "/fwd-public/field-guide/" + topic.slug + "/" + guide.slug } }
+  return { metadataBase: siteOrigin, title: guide.title + " | FWD", description: guide.summary, alternates: { canonical: "/field-guide/" + topic.slug + "/" + guide.slug } }
 }
 export default async function GuidePage(props: Props) {
   const { topic, guide } = await getGuide(props)
   return <main id="content" className="article">
-    <Link href={"/field-guide/" + topic.slug}>← {topic.title} field guide</Link>
+    <Breadcrumbs steps={[["Field Guide","/field-guide"],[topic.title,"/field-guide/"+topic.slug]]} current={[guide.title,"/field-guide/"+topic.slug+"/"+guide.slug]} />
     <GuideHeading title={guide.title} description={guide.summary} />
     <section><h2>A worked example</h2><p>{guide.scenario}</p></section>
     <section><h2>What to check</h2><p>{guide.check}</p></section>
     <aside className="field-question"><h2>Ask your team</h2><p>{guide.question}</p></aside>
-    <Link className="return-link" href="/field-guide">Browse all field guides →</Link>
+    <Link className="return-link" href="/field-guide">Browse all field guides <span aria-hidden="true">→</span></Link>
   </main>
 }
 

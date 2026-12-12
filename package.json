@@ -1,1 +1,19 @@
-{"name":"fwd-public","private":true,"dependencies":{"next":"16.3.6","react":"19.2.4","react-dom":"19.2.4"}}
+{
+  "name": "fwd-public",
+  "private": true,
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "scripts": {
+    "build": "next build --webpack",
+    "prebuild": "node scripts/refresh-comparison.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "typescript": "5.9.3"
+  }
+}

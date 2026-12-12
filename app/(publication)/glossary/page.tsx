@@ -3,7 +3,7 @@ import { featuredReport, reportPath, siteOrigin } from "@/lib/editorial/reports"
 import { Definition, GuideHeading } from "../reader-guides"
 
 const description = "Terms used in FWD’s coverage of AI agents, finance, and payments."
-export const metadata = { metadataBase: siteOrigin, title: "Glossary | FWD", description, alternates: { canonical: "/fwd-public/glossary" } }
+export const metadata = { metadataBase: siteOrigin, title: "Glossary | FWD", description, alternates: { canonical: "/glossary" } }
 
 export default function GlossaryPage() {
   return <main id="content" className="article guide-page">
@@ -14,6 +14,6 @@ export default function GlossaryPage() {
       <Definition term="Regulatory sandbox">A supervised setting where participants can test a product or process under agreed limits. The scope of a test determines what its results can tell us.</Definition>
       <Definition term="Settlement">The transfer of funds that discharges a payment obligation. A customer can submit a payment instruction before settlement occurs.</Definition>
     </section>
-    <Link className="return-link" href={reportPath(featuredReport)}>Read the bank-run {featuredReport.status === "preview" ? "preview" : "report"} →</Link>
+    <Link className="return-link" href={reportPath(featuredReport)}>Read the bank-run {featuredReport.status === "preview" ? "preview" : "report"} <span aria-hidden="true">→</span></Link>
   </main>
 }

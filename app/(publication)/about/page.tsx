@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   metadataBase: siteOrigin,
   title: "About FWD",
   description: "FWD is an independent digital publication covering the business consequences of AI.",
-  alternates: { canonical: "/fwd-public/about" },
+  alternates: { canonical: "/about" },
 }
 
 export default function AboutPage() {
