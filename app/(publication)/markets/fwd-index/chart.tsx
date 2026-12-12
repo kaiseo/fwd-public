@@ -1,8 +1,10 @@
 "use client"
 
 import {useState} from "react"
-import {levels,ndx} from "@/lib/editorial/latest-comparison.json"
+import latest from "@/lib/editorial/latest-comparison.json"
 import {indexSeries,signed} from "./series"
+
+const {levels,ndx}=latest
 
 export function IndexChart(){
   const [period,setPeriod]=useState(12)

@@ -1,4 +1,6 @@
-import {dates,levels,ndx} from "@/lib/editorial/latest-comparison.json"
+import latest from "@/lib/editorial/latest-comparison.json"
+
+const {dates,levels,ndx}=latest
 
 export const signed=(n:number)=>(n>0?"+":"")+n.toFixed(2)
 
