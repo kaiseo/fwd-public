@@ -1,0 +1,14 @@
+.settings { display: block; appearance: none; border: 0; padding: 0; background: none; color: inherit; cursor: pointer; font: inherit; text-align: left; min-height:44px; text-decoration: none; text-underline-offset: .18em; }
+.notice { position: fixed; z-index: 30; inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) auto; width: min(23rem, calc(100vw - 2rem)); box-sizing: border-box; background: #faf9f6; color: #1b211c; border: 1px solid #cccfc6; padding: 1rem; box-shadow: 0 6px 28px rgb(20 24 19 / 12%); text-align: left; font: 400 .875rem/1.45 system-ui, sans-serif; }
+.notice p { margin: 0 0 .65rem; }
+.notice .title { font-weight: 700; }
+.notice a { color: inherit; text-decoration: underline; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.actions button { cursor: pointer; border: 1px solid #62685d; border-radius: 2px; background: transparent; color: #1b211c; min-height: 40px; padding: .38rem .75rem; font: inherit; font-weight: 600; }
+.actions button:hover,.actions button:focus-visible { background: #e8ebe3; }
+.settings:is(:hover,:focus-visible) {color:var(--accent)}
+.notice {border-radius:12px; max-height:85dvh; overflow:auto}
+.notice p a {display:inline; color:inherit; text-underline-offset:3px}
+@media(max-width:520px){
+  .settings {order:1; width:100%; text-align:center; border-top:1px solid var(--line)}
+}

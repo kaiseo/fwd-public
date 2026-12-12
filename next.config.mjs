@@ -1,1 +1,1 @@
-export default { output: 'export', trailingSlash: true, basePath: '/fwd-public', images: { unoptimized: true } }
+export default { output: 'export', trailingSlash: true, images: { unoptimized: true } }
